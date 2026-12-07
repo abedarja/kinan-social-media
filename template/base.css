@@ -1,0 +1,16 @@
+@font-face{font-family:Cairo;font-weight:400;src:url(../fonts/fontsource-cairo-5.0.13/files/cairo-arabic-400-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:600;src:url(../fonts/fontsource-cairo-5.0.13/files/cairo-arabic-600-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:700;src:url(../fonts/fontsource-cairo-5.0.13/files/cairo-arabic-700-normal.woff2)}
+@font-face{font-family:Cairo;font-weight:900;src:url(../fonts/fontsource-cairo-5.0.13/files/cairo-arabic-900-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:400;src:url(../fonts/fontsource-cairo-5.0.13/files/cairo-latin-400-normal.woff2)}
+@font-face{font-family:CairoL;font-weight:700;src:url(../fonts/fontsource-cairo-5.0.13/files/cairo-latin-700-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0a273f;--orange:#f2a239}
+body{width:1080px;height:1080px;overflow:hidden;font-family:Cairo,CairoL,sans-serif;direction:rtl;color:#fff;background:var(--navy)}
+.post{position:relative;width:1080px;height:1080px;overflow:hidden}
+.bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.dia{display:inline-block;width:16px;height:16px;background:var(--orange);transform:rotate(45deg);flex:none}
+.footer{position:absolute;left:0;right:0;bottom:0;height:96px;background:var(--navy);display:flex;align-items:center;justify-content:space-between;padding:0 60px;border-top:5px solid var(--orange)}
+.footer .ph{font-family:CairoL;font-weight:700;font-size:30px;direction:ltr;letter-spacing:1px}
+.footer .lg{height:62px;display:block}
+.footer .nm small{display:block;font-size:18px;font-weight:400;opacity:.75;margin-top:-6px}
