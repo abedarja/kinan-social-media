@@ -170,18 +170,6 @@ html[dir=ltr] .climb .tip{--tx:-8px}
 @media (max-width:600px){.climb{transform:scale(.62);transform-origin:top left;inset-inline-end:0}html[dir=ltr] .climb{transform-origin:top right}.climb .tip{display:none}}
 @media (prefers-reduced-motion:reduce){.climb .man img,.climb.moving .bob{animation:none}.climb.intro .man,.climb.intro .rope{transition:none}}
 
-
-/* opening: technician wipes the fogged screen */
-.climb{translate:var(--cx,0px) 0}
-html .climb.fr .flip{transform:none}
-html .climb.fl .flip{transform:scaleX(-1)}
-.climb.wiping{z-index:82}
-.climb.wiping .man img{animation:none}
-#fog{position:fixed;inset:0;z-index:80;width:100vw;height:100vh;cursor:pointer;transition:opacity .45s;touch-action:none}
-#fog.gone{opacity:0;pointer-events:none}
-#sq{position:fixed;top:0;left:0;z-index:83;pointer-events:none;will-change:transform}
-#skipWipe{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:84;background:rgba(10,39,63,.75);color:#fff;border:0;border-radius:20px;padding:6px 16px;font-family:inherit;font-size:13px;cursor:pointer;transition:opacity .3s}
-
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:.7s ease}
 .rv.in{opacity:1;transform:none}
@@ -407,73 +395,18 @@ document.getElementById('qform').onsubmit=e=>{e.preventDefault();const f=new For
  const t=(lang==='ar'?`طلب عرض سعر\nالاسم: ${f.get('name')}\nالهاتف: ${f.get('phone')}\nالخدمة: ${f.get('service')}\nالتفاصيل: ${f.get('msg')}`:`Quote request\nName: ${f.get('name')}\nPhone: ${f.get('phone')}\nService: ${f.get('service')}\nDetails: ${f.get('msg')}`);
  window.open('https://wa.me/96598824799?text='+encodeURIComponent(t),'_blank')};
 
-// rope-access climber: wipes the fogged screen on open, then descends with scroll
-(()=>{const c=document.getElementById('climb');if(!c)return;let tm,raf,busy=true;
+// rope-access climber: descends with scroll
+(()=>{const c=document.getElementById('climb');if(!c)return;let tm,raf;
  const pos=()=>{const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;
   const top=96,bot=innerHeight-(innerWidth<600?150:230);return top+p*Math.max(0,bot-top)};
- const settle=()=>{busy=false;c.classList.remove('wiping','fl','fr');c.classList.add('intro');
-  c.style.setProperty('--cx','0px');c.style.setProperty('--y',pos()+'px');
-  setTimeout(()=>{c.classList.remove('intro');c.classList.add('hello');setTimeout(()=>c.classList.remove('hello'),3200)},2400)};
- addEventListener('scroll',()=>{if(busy||c.classList.contains('intro'))return;cancelAnimationFrame(raf);
+ c.style.setProperty('--y','-220px');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.setProperty('--y',pos()+'px');
+  setTimeout(()=>{c.classList.remove('intro');c.classList.add('hello');setTimeout(()=>c.classList.remove('hello'),3200)},2300)}));
+ addEventListener('scroll',()=>{if(c.classList.contains('intro'))return;cancelAnimationFrame(raf);
   raf=requestAnimationFrame(()=>c.style.setProperty('--y',pos()+'px'));
   c.classList.add('moving');clearTimeout(tm);tm=setTimeout(()=>c.classList.remove('moving'),180)},{passive:true});
- addEventListener('resize',()=>{if(!busy)c.style.setProperty('--y',pos()+'px')});
+ addEventListener('resize',()=>c.style.setProperty('--y',pos()+'px'));
  document.getElementById('climbMan').onclick=()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'});
-
- const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(reduce||scrollY>40){c.style.setProperty('--y','-220px');requestAnimationFrame(()=>requestAnimationFrame(settle));return}
-
- // --- fogged glass canvas
- const W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
- const cv=document.createElement('canvas');cv.id='fog';cv.width=W*dpr;cv.height=H*dpr;document.body.appendChild(cv);
- const g=cv.getContext('2d');g.scale(dpr,dpr);
- const bgr=g.createLinearGradient(0,0,W,H);bgr.addColorStop(0,'rgba(232,240,247,.93)');bgr.addColorStop(1,'rgba(214,227,239,.9)');g.fillStyle=bgr;g.fillRect(0,0,W,H);
- const R=(a,b)=>a+Math.random()*(b-a);
- g.lineCap='round';
- try{g.filter='blur(10px)'}catch(e){}
- for(let k=0;k<Math.round(W*H/22000)+8;k++){g.strokeStyle=`rgba(255,255,255,${R(.18,.4)})`;g.lineWidth=R(30,80);g.beginPath();
-  let x=R(-50,W),y=R(0,H);g.moveTo(x,y);for(let q=0;q<3;q++){x+=R(60,200);y+=R(-40,40);g.quadraticCurveTo(x-R(30,90),y+R(-60,60),x,y)}g.stroke()}
- for(let k=0;k<10;k++){g.fillStyle=`rgba(150,175,198,${R(.08,.16)})`;g.beginPath();g.ellipse(R(0,W),R(0,H),R(60,180),R(30,90),R(0,3),0,7);g.fill()}
- try{g.filter='none'}catch(e){}
- for(let k=0;k<Math.round(W*H/5500);k++){const x=R(0,W),y=R(0,H),r=R(1.5,6);const gr=g.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r);
-  gr.addColorStop(0,'rgba(255,255,255,.95)');gr.addColorStop(.6,'rgba(190,210,228,.55)');gr.addColorStop(1,'rgba(120,150,180,.25)');
-  g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
- g.fillStyle='rgba(10,39,63,.55)';g.font='700 15px Cairo,sans-serif';g.textAlign='center';
-
- // --- squeegee
- const band=Math.max(120,Math.min(210,Math.ceil(H/Math.max(4,Math.round(H/190)))));
- const sq=document.createElement('div');sq.id='sq';
- sq.innerHTML=`<svg width="70" height="${band+16}" viewBox="0 0 70 ${band+16}"><rect x="0" y="${band/2+2}" width="46" height="9" rx="4.5" fill="#2f86d8" stroke="#0a273f"/><rect x="40" y="2" width="12" height="${band+12}" rx="3" fill="#c9d3dd" stroke="#6b7a88"/><rect x="52" y="0" width="7" height="${band+16}" rx="3" fill="#15191d"/></svg>`;
- document.body.appendChild(sq);
- const skip=document.createElement('button');skip.id='skipWipe';skip.textContent=document.documentElement.lang==='en'?'Skip':'تخطّي';document.body.appendChild(skip);
-
- c.classList.add('wiping');c.classList.remove('intro');
- const r0=c.getBoundingClientRect();const k=r0.width/150; // mobile scale
- const manW=r0.width,manH=180*k;
- const rtlStart=r0.left<W/2; // climber starts on left side?
- const strokes=Math.ceil(H/band);let t0=null,done=false;
- const per=W<600?760:Math.max(820,Math.min(1100,W*.6)),drop=230;
- let lastX=null,lastI=-1;
- const place=(x,y,dir)=>{ // x = blade x, y = band top, dir=1 moving right
-  c.classList.toggle('fr',dir>0);c.classList.toggle('fl',dir<0);
-  const manLeft=dir>0?x-manW-18:x+18; c.style.setProperty('--cx',(manLeft-r0.left)+'px');
-  c.style.setProperty('--y',((y+band*.5-manH*.42)/k)+'px');
-  sq.style.transform=`translate(${dir>0?x-58:x-12}px,${y-8}px) scaleX(${dir>0?1:-1})`;};
- const finish=()=>{if(done)return;done=true;cv.classList.add('gone');sq.remove();skip.remove();setTimeout(()=>cv.remove(),500);settle()};
- cv.onclick=finish;skip.onclick=finish;
- const m=40;
- const frame=ts=>{if(done)return;if(t0==null)t0=ts;const t=ts-t0;
-  const cyc=per+drop;const i=Math.floor(t/cyc);if(i>=strokes){finish();return}
-  const dir=((i%2===0)===rtlStart)?1:-1;const y=i*band;
-  let f=Math.min(1,(t-i*cyc)/per);f=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
-  const x0=dir>0?m:W-m,x1=dir>0?W-m:m;const x=x0+(x1-x0)*f;
-  if(i!==lastI){lastI=i;lastX=x0-dir*m}
-  g.save();g.globalCompositeOperation='destination-out';g.fillStyle='#000';
-  const a=Math.min(lastX,x),b=Math.max(lastX,x);g.fillRect(a,y-6,b-a+2,band+12);
-  if(f>=1){g.fillRect(dir>0?W-m:0,y-6,m+2,band+12)}
-  g.restore();lastX=x;place(x,y,dir);requestAnimationFrame(frame)};
- c.style.setProperty('--y',(-220)+'px');
- setTimeout(()=>requestAnimationFrame(frame),250);
 })();
 </script>
 </body>
