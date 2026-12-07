@@ -150,26 +150,25 @@ footer a:hover{color:var(--sky)}
 .wa svg{width:30px;height:30px;color:#fff}
 
 
-/* rope-access climber */
-.climb{position:fixed;top:0;inset-inline-end:26px;z-index:45;width:84px;pointer-events:none;--y:110px}
-.climb .rope{position:absolute;top:0;left:41px;width:3px;height:calc(var(--y) + 30px);background:repeating-linear-gradient(180deg,#2f86d8 0 7px,#7cc4ff 7px 10px);border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
-.climb .rope2{left:47px;opacity:.55;height:calc(var(--y) + 22px)}
-.climb .man{position:absolute;top:0;left:0;width:84px;transform:translateY(var(--y));pointer-events:auto;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(7,29,49,.35))}
-.climb .sway{transform-origin:42px 0;animation:sway 4.5s ease-in-out infinite}
-.climb.moving .sway{animation-duration:1.6s}
-.climb .shin{transform-origin:20px 78px;transition:transform .25s}
-.climb.moving .shin{animation:kick .5s ease-in-out infinite alternate}
-.climb .arm{transform-origin:36px 44px;animation:wipe 2.6s ease-in-out infinite}
-.climb .tip{position:absolute;top:14px;--tx:8px;inset-inline-end:92px;background:#fff;color:var(--navy);font-weight:800;font-size:14px;padding:7px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 8px 22px rgba(7,29,49,.22);opacity:0;transform:translate(var(--tx),var(--y));transition:opacity .3s;pointer-events:none}
+/* rope-access climber (real photo cut-out) */
+.climb{position:fixed;top:0;inset-inline-end:14px;z-index:45;width:150px;pointer-events:none;--y:110px;--rx:48px}
+html[dir=ltr] .climb{--rx:96px}
+.climb .rope{position:absolute;top:0;left:var(--rx);width:6px;height:calc(var(--y) + 8px);background:linear-gradient(90deg,#1b1f24,#4a525c 45%,#1b1f24);border-radius:3px}
+.climb .man{position:absolute;top:0;left:0;width:150px;transform:translateY(var(--y));pointer-events:auto;cursor:pointer}
+.climb .man img{width:150px;height:auto;display:block;transform-origin:99px 0;animation:sway 5s ease-in-out infinite;filter:drop-shadow(0 14px 18px rgba(7,29,49,.45))}
+html[dir=rtl] .climb .flip{transform:scaleX(-1)}
+.climb.moving .man img{animation-duration:1.4s}
+.climb .bob{animation:none}
+.climb.moving .bob{animation:bob .35s ease-in-out infinite alternate}
+.climb .tip{position:absolute;top:40px;--tx:8px;inset-inline-end:158px;background:#fff;color:var(--navy);font-weight:800;font-size:14px;padding:7px 14px;border-radius:20px;white-space:nowrap;box-shadow:0 8px 22px rgba(7,29,49,.22);opacity:0;transform:translate(var(--tx),var(--y));transition:opacity .3s;pointer-events:none}
 html[dir=ltr] .climb .tip{--tx:-8px}
 .climb .man:hover+.tip,.climb.hello .tip{opacity:1;--tx:0px}
-.climb.intro .man,.climb.intro .tip{transition:transform 2.2s cubic-bezier(.22,.8,.25,1)}
-.climb.intro .rope{transition:height 2.2s cubic-bezier(.22,.8,.25,1)}
-@keyframes sway{0%,100%{transform:rotate(2.2deg)}50%{transform:rotate(-2.2deg)}}
-@keyframes kick{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
-@keyframes wipe{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
-@media (max-width:600px){.climb{transform:scale(.72);transform-origin:top right;inset-inline-end:4px}html[dir=ltr] .climb{transform-origin:top left}.climb .tip{display:none}}
-@media (prefers-reduced-motion:reduce){.climb .sway,.climb .arm,.climb.moving .shin{animation:none}.climb.intro .man,.climb.intro .rope{transition:none}}
+.climb.intro .man,.climb.intro .tip{transition:transform 2.4s cubic-bezier(.22,.8,.25,1)}
+.climb.intro .rope{transition:height 2.4s cubic-bezier(.22,.8,.25,1)}
+@keyframes sway{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(5px)}}
+@media (max-width:600px){.climb{transform:scale(.62);transform-origin:top left;inset-inline-end:0}html[dir=ltr] .climb{transform-origin:top right}.climb .tip{display:none}}
+@media (prefers-reduced-motion:reduce){.climb .man img,.climb.moving .bob{animation:none}.climb.intro .man,.climb.intro .rope{transition:none}}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:.7s ease}
@@ -352,46 +351,14 @@ html[dir=ltr] .climb .tip{--tx:-8px}
    <div><h4 data-i18n="f_follow">تابعنا</h4><ul><li><a href="https://instagram.com/alkinanunited" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://facebook.com/113903878338123" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://wa.me/96598824799" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
   </div>
   <div class="copy"><span>© <span id="yr"></span> <span data-i18n="f_copy">شركة الكنان المتحدة للمقاولات العامة للمباني. جميع الحقوق محفوظة.</span></span><span class="ltr">kinanunitedcompany.com</span></div>
-  <p style="font-size:12px;opacity:.5;margin-top:10px" class="ltr">Some photos: Unsplash (Declan Sun, Elliott Ledain, Simone Dinoia, Sebastian Schuster, Infinara, Priscilla Du Preez)</p>
+  <p style="font-size:12px;opacity:.5;margin-top:10px" class="ltr">Some photos: Unsplash (Declan Sun, Elliott Ledain, Simone Dinoia, Sebastian Schuster, Infinara, Priscilla Du Preez, Juup Schram)</p>
  </div>
 </footer>
 
 
 <div class="climb intro" id="climb" aria-hidden="true">
- <div class="rope"></div><div class="rope rope2"></div>
- <div class="man" id="climbMan" title="">
-  <svg class="sway" viewBox="0 0 84 120" width="84" height="120">
-   <!-- seat board + descender -->
-   <rect x="38" y="30" width="8" height="12" rx="2" fill="#cfd8e3" stroke="#0a273f" stroke-width="1.2"/>
-   <line x1="42" y1="42" x2="40" y2="62" stroke="#0a273f" stroke-width="1.4"/>
-   <!-- rope arm -->
-   <path d="M46 48 L50 40 L45 31" fill="none" stroke="#1f6fbf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-   <circle cx="45" cy="31" r="3" fill="#e9b48a"/>
-   <!-- legs -->
-   <path d="M36 74 L22 76" stroke="#1f6fbf" stroke-width="8" stroke-linecap="round"/>
-   <g class="shin"><path d="M22 76 L12 96" stroke="#1f6fbf" stroke-width="7" stroke-linecap="round"/><path d="M8 97 L17 98" stroke="#0a273f" stroke-width="5" stroke-linecap="round"/></g>
-   <path d="M38 76 L26 82" stroke="#17588f" stroke-width="7.5" stroke-linecap="round"/>
-   <path d="M26 82 L18 102" stroke="#17588f" stroke-width="6.5" stroke-linecap="round"/><path d="M14 103 L23 104" stroke="#0a273f" stroke-width="5" stroke-linecap="round"/>
-   <!-- seat -->
-   <rect x="30" y="72" width="22" height="4" rx="2" fill="#fff" stroke="#0a273f" stroke-width="1"/>
-   <line x1="32" y1="72" x2="40" y2="62" stroke="#7cc4ff" stroke-width="1.5"/><line x1="50" y1="72" x2="40" y2="62" stroke="#7cc4ff" stroke-width="1.5"/>
-   <!-- torso -->
-   <path d="M33 44 Q31 58 35 74 L47 74 Q50 58 47 44 Q40 39 33 44Z" fill="#1f6fbf" stroke="#0a273f" stroke-width="1.3"/>
-   <path d="M35 46 L45 70 M45 46 L36 70" stroke="#7cc4ff" stroke-width="2.4" stroke-linecap="round"/>
-   <path d="M34 66 H47" stroke="#fff" stroke-width="2"/>
-   <!-- wiping arm with squeegee -->
-   <g class="arm"><path d="M36 48 L24 54 L12 50" fill="none" stroke="#1f6fbf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-   <circle cx="12" cy="50" r="3" fill="#e9b48a"/><path d="M9 50 L4 50" stroke="#0a273f" stroke-width="2.5"/><path d="M3 41 L3 59" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M3 41 L3 59" stroke="#0a273f" stroke-width="1" stroke-linecap="round" opacity=".5"/></g>
-   <!-- head + helmet -->
-   <circle cx="38" cy="35" r="7" fill="#e9b48a" stroke="#0a273f" stroke-width="1"/>
-   <path d="M29 33 Q30 22 39 22 Q47 22 47 31 L48 33 Z" fill="#fff" stroke="#0a273f" stroke-width="1.3"/>
-   <path d="M33 26 Q38 23 43 25" stroke="#2f86d8" stroke-width="2.5" fill="none"/>
-   <path d="M27 33 H38" stroke="#0a273f" stroke-width="1.6" stroke-linecap="round"/>
-   <!-- bucket -->
-   <line x1="44" y1="76" x2="54" y2="96" stroke="#0a273f" stroke-width="1"/>
-   <path d="M49 96 H61 L59 110 H51 Z" fill="#2f86d8" stroke="#0a273f" stroke-width="1.2"/>
-  </svg>
- </div>
+ <div class="rope"></div>
+ <div class="man" id="climbMan"><div class="bob"><div class="flip"><img src="assets/img/climber.png" alt="" width="150" height="180"></div></div></div>
  <div class="tip" data-i18n="climb_tip">محتاج تنظيف واجهتك؟ كلّمنا 👋</div>
 </div>
 
@@ -431,8 +398,8 @@ document.getElementById('qform').onsubmit=e=>{e.preventDefault();const f=new For
 // rope-access climber: descends with scroll
 (()=>{const c=document.getElementById('climb');if(!c)return;let tm,raf;
  const pos=()=>{const max=document.documentElement.scrollHeight-innerHeight;const p=max>0?scrollY/max:0;
-  const top=100,bot=innerHeight-(innerWidth<600?140:190);return top+p*Math.max(0,bot-top)};
- c.style.setProperty('--y','-130px');
+  const top=96,bot=innerHeight-(innerWidth<600?150:230);return top+p*Math.max(0,bot-top)};
+ c.style.setProperty('--y','-220px');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.setProperty('--y',pos()+'px');
   setTimeout(()=>{c.classList.remove('intro');c.classList.add('hello');setTimeout(()=>c.classList.remove('hello'),3200)},2300)}));
  addEventListener('scroll',()=>{if(c.classList.contains('intro'))return;cancelAnimationFrame(raf);
