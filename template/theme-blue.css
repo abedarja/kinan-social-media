@@ -1,0 +1,7 @@
+.post{--orange:#7cc4ff}
+.kicker{color:#cfe8ff}
+.dia{background:#4da3f0}
+.chip{background:rgba(255,255,255,.94);color:var(--navy);border:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.footer{border-top-color:#2f86d8}
+.footer .cta{background:#fff;color:var(--navy);font-weight:900;font-size:28px;padding:6px 28px;border-radius:40px;display:flex;gap:14px;align-items:center}
+.footer .cta b{font-family:CairoL;direction:ltr}
